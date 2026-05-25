@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Partner Finder - Find Your Game Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .animate-slide-in {
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-6xl">
+            <div class="text-2xl font-bold">
+                <a href="index.html" class="text-indigo-600">🏸 SportsPartner</a>
+            </div>
+            <div class="space-x-4">
+                <a href="login.html" class="text-gray-600 hover:text-indigo-600 transition">Login</a>
+                <a href="register.html" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-center py-20">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Find Your Perfect Game Partner</h1>
+            <p class="text-xl mb-8">Connect with nearby players for Badminton, Chess, Carrom, Table Tennis and more!</p>
+            <div class="flex gap-4 justify-center">
+                <a href="register.html" class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Get Started</a>
+                <a href="login.html" class="bg-transparent border-2 border-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-16 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl font-bold text-center mb-12">How It Works</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-md text-center hover:shadow-lg transition">
+                    <div class="text-5xl mb-4">📝</div>
+                    <h3 class="text-xl font-bold mb-2">Create Profile</h3>
+                    <p class="text-gray-600">Add your favorite games and skill level</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md text-center hover:shadow-lg transition">
+                    <div class="text-5xl mb-4">🔍</div>
+                    <h3 class="text-xl font-bold mb-2">Discover Players</h3>
+                    <p class="text-gray-600">Find nearby players who share your interests</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md text-center hover:shadow-lg transition">
+                    <div class="text-5xl mb-4">🎮</div>
+                    <h3 class="text-xl font-bold mb-2">Connect & Play</h3>
+                    <p class="text-gray-600">Send requests and schedule matches</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-4 bg-gray-100">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl font-bold text-center mb-12">Popular Games</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-lg text-center text-lg font-semibold shadow hover:shadow-md transition">🏸 Badminton</div>
+                <div class="bg-white p-4 rounded-lg text-center text-lg font-semibold shadow hover:shadow-md transition">🏓 Table Tennis</div>
+                <div class="bg-white p-4 rounded-lg text-center text-lg font-semibold shadow hover:shadow-md transition">♟️ Chess</div>
+                <div class="bg-white p-4 rounded-lg text-center text-lg font-semibold shadow hover:shadow-md transition">🎯 Carrom</div>
+                <div class="bg-white p-4 rounded-lg text-center text-lg font-semibold shadow hover:shadow-md transition">🃏 Cards</div>
+                <div class="bg-white p-4 rounded-lg text-center text-lg font-semibold shadow hover:shadow-md transition">🎾 Tennis</div>
+                <div class="bg-white p-4 rounded-lg text-center text-lg font-semibold shadow hover:shadow-md transition">🏏 Cricket</div>
+                <div class="bg-white p-4 rounded-lg text-center text-lg font-semibold shadow hover:shadow-md transition">⚽ Football</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white text-center py-6">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2024 Sports Partner Finder. Connect. Play. Repeat.</p>
+        </div>
+    </footer>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>

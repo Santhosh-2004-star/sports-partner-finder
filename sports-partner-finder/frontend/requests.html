@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requests - Sports Partner Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-6xl">
+            <div class="text-2xl font-bold">
+                <a href="dashboard.html" class="text-indigo-600">🏸 SportsPartner</a>
+            </div>
+            <div class="space-x-4">
+                <a href="dashboard.html" class="text-gray-600 hover:text-indigo-600 transition">Dashboard</a>
+                <a href="discover.html" class="text-gray-600 hover:text-indigo-600 transition">Discover</a>
+                <a href="requests.html" class="text-indigo-600 font-semibold">Requests</a>
+                <a href="profile.html" class="text-gray-600 hover:text-indigo-600 transition">Profile</a>
+                <a href="#" onclick="logout()" class="text-red-600 hover:text-red-700 transition">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <h1 class="text-3xl font-bold mb-6">Play Requests</h1>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Incoming Requests -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-bold mb-4">📥 Incoming Requests <span id="incomingCount" class="bg-indigo-600 text-white px-2 py-1 rounded-full text-sm ml-2">0</span></h2>
+                <div id="incomingRequests" class="space-y-3"></div>
+            </div>
+            
+            <!-- Outgoing Requests -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-bold mb-4">📤 Outgoing Requests <span id="outgoingCount" class="bg-gray-600 text-white px-2 py-1 rounded-full text-sm ml-2">0</span></h2>
+                <div id="outgoingRequests" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <!-- Accepted Matches -->
+        <div class="mt-8">
+            <h2 class="text-2xl font-bold mb-4">✅ Accepted Matches - Ready to Play!</h2>
+            <div id="acceptedMatches" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- UPDATE MATCH MODAL - This is where user enters phone number and confirms location -->
+    <div id="updateMatchModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">📝 Confirm Match Details</h3>
+                <button onclick="closeUpdateMatchModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <p class="bg-yellow-50 p-3 rounded-lg mb-4 text-sm text-yellow-800">
+                ⚠️ By confirming, your contact number will be shared with your playing partner.<br>
+                🏠 If playing at home, your address will also be shared.
+            </p>
+            <form id="updateMatchForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">📍 Final Meeting Location</label>
+                    <input type="text" id="finalLocation" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g., City Sports Club, Court #3" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">📅 Final Date & Time</label>
+                    <input type="datetime-local" id="finalTime" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">📞 Your Contact Number</label>
+                    <input type="tel" id="contactNumber" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Your phone number" required>
+                    <p class="text-xs text-gray-500 mt-1">This will be shared with your partner</p>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">📝 Notes for Partner</label>
+                    <textarea id="matchNotes" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Any additional instructions..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Confirm & Share Details</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MATCH DETAILS MODAL - This shows the shared address and phone number -->
+    <div id="matchDetailsModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 max-w-lg w-full max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">🎯 Match Details</h3>
+                <button onclick="closeMatchDetailsModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div id="matchDetailsContent"></div>
+        </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>

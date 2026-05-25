@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Sports Partner Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .animate-slide-in { animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 max-w-6xl">
+            <div class="text-2xl font-bold">
+                <a href="index.html" class="text-indigo-600">🏸 SportsPartner</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="min-h-screen flex items-center justify-center py-12 px-4">
+        <div class="bg-white rounded-xl shadow-lg p-8 max-w-md w-full">
+            <h2 class="text-3xl font-bold text-center mb-2">Create Account</h2>
+            <p class="text-gray-600 text-center mb-8">Join the community of sports enthusiasts</p>
+            
+            <form id="registerForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Full Name</label>
+                    <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Email Address</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Password</label>
+                    <input type="password" id="password" name="password" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Gender</label>
+                    <select id="gender" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="Prefer not to say">Prefer not to say</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Non-binary">Non-binary</option>
+                    </select>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium mb-2">Location</label>
+                    <button type="button" onclick="getLocation()" class="w-full bg-gray-600 text-white py-2 rounded-lg font-semibold hover:bg-gray-700 transition">📍 Share My Location</button>
+                    <div id="locationStatus" class="mt-2 text-sm"></div>
+                </div>
+                <div id="errorMessage" class="bg-red-100 text-red-700 p-3 rounded-lg mb-4 hidden"></div>
+                <div id="successMessage" class="bg-green-100 text-green-700 p-3 rounded-lg mb-4 hidden"></div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Register</button>
+            </form>
+            
+            <div class="text-center mt-6 pt-4 border-t">
+                Already have an account? <a href="login.html" class="text-indigo-600 hover:underline">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Storage keys
+        const STORAGE_KEYS = {
+            USERS: 'sports_partner_users',
+            CURRENT_USER: 'sports_partner_current_user'
+        };
+        
+        function getUsers() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]'); }
+        function saveUsers(users) { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)); }
+        
+        let userLocation = null;
+        
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        userLocation = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude,
+                            address: 'Current Location'
+                        };
+                        const statusDiv = document.getElementById('locationStatus');
+                        if (statusDiv) {
+                            statusDiv.textContent = '✓ Location shared successfully!';
+                            statusDiv.style.color = '#28a745';
+                        }
+                    },
+                    (error) => {
+                        const statusDiv = document.getElementById('locationStatus');
+                        if (statusDiv) {
+                            statusDiv.textContent = '✗ Unable to get location';
+                            statusDiv.style.color = '#dc3545';
+                        }
+                    }
+                );
+            }
+        }
+        
+        // Handle Registration
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const gender = document.getElementById('gender').value;
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            
+            // Hide previous messages
+            errorDiv.classList.add('hidden');
+            successDiv.classList.add('hidden');
+            
+            // Validate password match
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'Passwords do not match';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+            
+            // Validate location
+            if (!userLocation) {
+                errorDiv.textContent = 'Please share your location';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+            
+            const users = getUsers();
+            
+            // Check if email already exists
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                errorDiv.textContent = '❌ Email already registered! Please login instead.';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: users.length + 1,
+                name: name,
+                email: email,
+                password: password,
+                phone: phone,
+                gender: gender,
+                location: userLocation,
+                reliabilityScore: 100,
+                preferredGames: [],
+                availability: [],
+                playLocations: ['home', 'society_clubhouse'],
+                totalMatches: 0,
+                createdAt: new Date().toISOString(),
+                homeAddress: null,
+                homeLandmark: null,
+                homePlayEnabled: false
+            };
+            
+            users.push(newUser);
+            saveUsers(users);
+            
+            // Show success message
+            successDiv.textContent = '✅ Registration successful! Redirecting to login page...';
+            successDiv.classList.remove('hidden');
+            
+            // Clear form
+            document.getElementById('registerForm').reset();
+            userLocation = null;
+            document.getElementById('locationStatus').textContent = '';
+            
+            // Redirect to login page after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

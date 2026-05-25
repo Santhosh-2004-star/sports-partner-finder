@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Sports Partner Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .time-slot { transition: all 0.2s ease; cursor: pointer; padding: 6px 4px; background: #e5e7eb; border-radius: 6px; text-align: center; font-size: 10px; }
+        .time-slot.selected { background-color: #10b981 !important; color: white !important; }
+        .game-tag select { margin-left: 8px; padding: 2px 6px; border-radius: 4px; border: 1px solid #ddd; }
+        .animate-slide-in { animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-6xl">
+            <div class="text-2xl font-bold"><a href="dashboard.html" class="text-indigo-600">🏸 SportsPartner</a></div>
+            <div class="space-x-4">
+                <a href="dashboard.html" class="text-gray-600 hover:text-indigo-600 transition">Dashboard</a>
+                <a href="discover.html" class="text-gray-600 hover:text-indigo-600 transition">Discover</a>
+                <a href="requests.html" class="text-gray-600 hover:text-indigo-600 transition">Requests</a>
+                <a href="profile.html" class="text-indigo-600 font-semibold">Profile</a>
+                <a href="#" onclick="logout()" class="text-red-600 hover:text-red-700 transition">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <h1 class="text-3xl font-bold mb-6">Your Profile</h1>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Sidebar -->
+            <div class="bg-white rounded-xl shadow-md p-6 text-center">
+                <div class="w-24 h-24 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white text-4xl font-bold mx-auto mb-4" id="profileAvatar">U</div>
+                <h3 class="text-xl font-bold" id="profileName">Loading...</h3>
+                <p class="text-gray-600" id="profileEmail">Please wait...</p>
+                <div class="bg-gray-100 p-2 rounded-lg my-3">⭐ <span id="profileReliability">100</span>% Reliable</div>
+                <hr class="my-3">
+                <div class="text-sm">
+                    <p><strong>Total Matches:</strong> <span id="totalMatches">0</span></p>
+                    <p><strong>Member Since:</strong> <span id="memberSince">-</span></p>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="md:col-span-2 space-y-6">
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4">🎮 Preferred Games & Skill Level</h3>
+                    <div id="gamesList" class="flex flex-wrap gap-2 mb-4"></div>
+                    <button onclick="showAddGameModal()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">+ Add Game</button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 overflow-x-auto">
+                    <h3 class="text-xl font-bold mb-4">⏰ Availability (7 Days / Time Slots)</h3>
+                    <div class="text-sm text-gray-600 mb-3">💡 Click on any time slot to mark your availability. Selected slots turn green.</div>
+                    <div id="availabilityGrid" class="min-w-[700px]"></div>
+                    <div id="availabilityStatus" class="mt-3 text-sm"></div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4">🏠 My Home Address</h3>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 font-medium mb-2">Complete Home Address</label>
+                        <textarea id="homeAddress" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="Enter your complete address"></textarea>
+                        <p class="text-xs text-gray-500 mt-1">⚠️ This address will ONLY be shared with players AFTER you accept and confirm a match</p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 font-medium mb-2">Landmark</label>
+                        <input type="text" id="homeLandmark" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="e.g., Near Water Tank, 3rd Floor">
+                    </div>
+                    <button onclick="saveHomeAddress()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">💾 Save Home Address</button>
+                    <div id="homeAddressStatus" class="mt-2 text-sm"></div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4">📍 Preferred Playing Locations</h3>
+                    <div class="flex gap-6">
+                        <label class="flex items-center gap-2"><input type="checkbox" value="home" class="w-4 h-4"> 🏠 Home</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" value="society_clubhouse" class="w-4 h-4"> 🏢 Society Clubhouse</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" value="local_ground" class="w-4 h-4"> 🌳 Local Ground</label>
+                    </div>
+                </div>
+                
+                <button onclick="saveProfile()" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">💾 Save Profile</button>
+                <div id="saveStatus" class="text-center text-sm"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Game Modal -->
+    <div id="addGameModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">Add Game</h3>
+                <button onclick="closeAddGameModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-medium mb-2">Select Game</label>
+                <select id="newGameId" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                    <option value="1">🏸 Badminton</option>
+                    <option value="2">🏓 Table Tennis</option>
+                    <option value="3">♟️ Chess</option>
+                    <option value="4">🎯 Carrom</option>
+                    <option value="5">🃏 Cards</option>
+                    <option value="6">🎾 Tennis</option>
+                    <option value="7">🏏 Cricket</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-medium mb-2">Skill Level</label>
+                <select id="newGameSkill" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+            <button onclick="addGame()" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Add Game</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== COMPLETE SELF-CONTAINED PROFILE CODE ====================
+        
+        // Storage keys
+        const STORAGE_KEYS = {
+            USERS: 'sports_partner_users',
+            CURRENT_USER: 'sports_partner_current_user',
+            PLAY_REQUESTS: 'sports_partner_requests'
+        };
+        
+        // Helper functions
+        function getUsers() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]'); }
+        function getCurrentUser() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || 'null'); }
+        function setCurrentUser(user) { localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user)); }
+        
+        // Game names
+        const gameNamesMap = {
+            '1': '🏸 Badminton', '2': '🏓 Table Tennis', '3': '♟️ Chess',
+            '4': '🎯 Carrom', '5': '🃏 Cards', '6': '🎾 Tennis', '7': '🏏 Cricket'
+        };
+        
+        // Global variables
+        let userGames = [];
+        let userAvailability = [];
+        
+        // Load profile data
+        function loadProfile() {
+            console.log('loadProfile called');
+            
+            const user = getCurrentUser();
+            console.log('Current user:', user);
+            
+            if (!user) {
+                // Not logged in
+                document.getElementById('profileName').innerHTML = 'Not Logged In';
+                document.getElementById('profileEmail').innerHTML = '<a href="login.html" style="color: blue;">Click here to Login</a>';
+                document.getElementById('profileAvatar').innerHTML = '!';
+                document.getElementById('gamesList').innerHTML = '<p style="color: #666;">Please login to add games</p>';
+                document.getElementById('availabilityGrid').innerHTML = '<p style="color: #666; text-align: center;">Please login to set availability</p>';
+                return;
+            }
+            
+            // Display user info
+            document.getElementById('profileName').innerHTML = user.name || 'User';
+            document.getElementById('profileEmail').innerHTML = user.email || '';
+            document.getElementById('profileAvatar').innerHTML = (user.name || 'U').charAt(0);
+            document.getElementById('profileReliability').innerHTML = user.reliabilityScore || 100;
+            document.getElementById('totalMatches').innerHTML = user.totalMatches || 0;
+            document.getElementById('memberSince').innerHTML = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'New Member';
+            
+            // Load games and availability
+            userGames = user.preferredGames || [];
+            userAvailability = user.availability || [];
+            
+            // Load home address
+            if (document.getElementById('homeAddress')) {
+                document.getElementById('homeAddress').value = user.homeAddress || '';
+                document.getElementById('homeLandmark').value = user.homeLandmark || '';
+            }
+            
+            // Load preferred locations
+            const locations = user.playLocations || ['home', 'society_clubhouse'];
+            document.querySelectorAll('.locations-options input, .flex.gap-6 input').forEach(cb => {
+                if (cb && cb.value) cb.checked = locations.includes(cb.value);
+            });
+            
+            // Display games and availability
+            displayGamesList();
+            loadAvailabilityGrid();
+            displayAvailability();
+            showAvailabilityStatus();
+        }
+        
+        function displayGamesList() {
+            const gamesList = document.getElementById('gamesList');
+            if (!gamesList) return;
+            
+            if (userGames.length === 0) {
+                gamesList.innerHTML = '<p class="text-gray-500">No games added yet. Click "Add Game" to get started!</p>';
+                return;
+            }
+            
+            gamesList.innerHTML = userGames.map(game => `
+                <div class="game-tag bg-gray-100 px-3 py-1 rounded-full flex items-center gap-2 text-sm">
+                    ${gameNamesMap[game.gameId] || 'Game'}
+                    <select onchange="updateGameSkill('${game.gameId}', this.value)" class="ml-1 p-1 rounded border">
+                        <option value="beginner" ${game.skillLevel === 'beginner' ? 'selected' : ''}>Beginner</option>
+                        <option value="intermediate" ${game.skillLevel === 'intermediate' ? 'selected' : ''}>Intermediate</option>
+                        <option value="advanced" ${game.skillLevel === 'advanced' ? 'selected' : ''}>Advanced</option>
+                    </select>
+                    <span onclick="removeGame('${game.gameId}')" class="text-red-500 cursor-pointer font-bold ml-1">×</span>
+                </div>
+            `).join('');
+        }
+        
+        function loadAvailabilityGrid() {
+            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const timeSlots = ['06:00-08:00', '08:00-10:00', '10:00-12:00', '14:00-16:00', '16:00-18:00', '18:00-20:00', '20:00-22:00'];
+            const grid = document.getElementById('availabilityGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = `<table class="w-full text-center text-sm"><thead><tr><th class="p-2">Day</th>${timeSlots.map(slot => `<th class="p-2 text-xs">${slot}</th>`).join('')}</tr></thead><tbody>${days.map(day => `<tr><td class="font-bold p-2">${day.substring(0, 3)}</td>${timeSlots.map(slot => `<td class="p-1"><div class="time-slot" onclick="toggleTimeSlot('${day}', '${slot}')" id="slot_${day}_${slot.replace(/:/g, '_')}">${slot}</div></td>`).join('')}</tr>`).join('')}</tbody></td>`;
+        }
+        
+        function displayAvailability() {
+            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const timeSlots = ['06:00-08:00', '08:00-10:00', '10:00-12:00', '14:00-16:00', '16:00-18:00', '18:00-20:00', '20:00-22:00'];
+            
+            days.forEach(day => {
+                const daySchedule = userAvailability.find(a => a.day === day);
+                timeSlots.forEach(slot => {
+                    const el = document.getElementById(`slot_${day}_${slot.replace(/:/g, '_')}`);
+                    if (el) {
+                        if (daySchedule?.timeSlots.includes(slot)) {
+                            el.classList.add('selected');
+                        } else {
+                            el.classList.remove('selected');
+                        }
+                    }
+                });
+            });
+        }
+        
+        function showAvailabilityStatus() {
+            const statusDiv = document.getElementById('availabilityStatus');
+            if (!statusDiv) return;
+            const selectedDays = userAvailability.length;
+            let totalSlots = 0;
+            userAvailability.forEach(day => totalSlots += day.timeSlots.length);
+            if (selectedDays === 0) {
+                statusDiv.innerHTML = '<span class="text-yellow-600">⚠️ No availability set. Click on time slots to set your availability!</span>';
+            } else {
+                statusDiv.innerHTML = `<span class="text-green-600">✅ You have availability set for ${selectedDays} day(s) (${totalSlots} time slots)</span>`;
+            }
+        }
+        
+        function toggleTimeSlot(day, timeSlot) {
+            const existingIndex = userAvailability.findIndex(a => a.day === day);
+            if (existingIndex !== -1) {
+                const existing = userAvailability[existingIndex];
+                const slotIndex = existing.timeSlots.indexOf(timeSlot);
+                if (slotIndex !== -1) {
+                    existing.timeSlots.splice(slotIndex, 1);
+                    if (existing.timeSlots.length === 0) userAvailability.splice(existingIndex, 1);
+                } else {
+                    existing.timeSlots.push(timeSlot);
+                }
+            } else {
+                userAvailability.push({ day, timeSlots: [timeSlot] });
+            }
+            displayAvailability();
+            showAvailabilityStatus();
+        }
+        
+        function updateGameSkill(gameId, skillLevel) {
+            const game = userGames.find(g => g.gameId === gameId);
+            if (game) game.skillLevel = skillLevel;
+        }
+        
+        function removeGame(gameId) {
+            userGames = userGames.filter(g => g.gameId !== gameId);
+            displayGamesList();
+            showMessage('Game removed', 'success');
+        }
+        
+        function addGame() {
+            const gameId = document.getElementById('newGameId').value;
+            const skillLevel = document.getElementById('newGameSkill').value;
+            if (!userGames.find(g => g.gameId === gameId)) {
+                userGames.push({ gameId, skillLevel });
+                displayGamesList();
+                closeAddGameModal();
+                showMessage(`${gameNamesMap[gameId]} added!`, 'success');
+            } else {
+                alert('You already added this game!');
+                closeAddGameModal();
+            }
+        }
+        
+        function showAddGameModal() { document.getElementById('addGameModal').classList.remove('hidden'); }
+        function closeAddGameModal() { document.getElementById('addGameModal').classList.add('hidden'); }
+        
+        function saveProfile() {
+            const locations = [];
+            document.querySelectorAll('.flex.gap-6 input:checked').forEach(cb => {
+                if (cb && cb.value) locations.push(cb.value);
+            });
+            
+            const users = getUsers();
+            const currentUser = getCurrentUser();
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                users[userIndex].preferredGames = userGames;
+                users[userIndex].availability = userAvailability;
+                users[userIndex].playLocations = locations;
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+                
+                const { password, ...userWithoutPassword } = users[userIndex];
+                setCurrentUser(userWithoutPassword);
+                
+                document.getElementById('saveStatus').innerHTML = '<span class="text-green-600">✓ Profile saved!</span>';
+                showMessage('Profile saved!', 'success');
+                setTimeout(() => { document.getElementById('saveStatus').innerHTML = ''; }, 3000);
+            }
+        }
+        
+        function saveHomeAddress() {
+            const homeAddress = document.getElementById('homeAddress')?.value.trim();
+            if (!homeAddress) {
+                showMessage('Please enter your home address', 'error');
+                return;
+            }
+            
+            const homeLandmark = document.getElementById('homeLandmark')?.value || '';
+            const users = getUsers();
+            const currentUser = getCurrentUser();
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                users[userIndex].homeAddress = homeAddress;
+                users[userIndex].homeLandmark = homeLandmark;
+                users[userIndex].homePlayEnabled = true;
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+                
+                const { password, ...userWithoutPassword } = users[userIndex];
+                setCurrentUser(userWithoutPassword);
+                
+                document.getElementById('homeAddressStatus').innerHTML = '<span class="text-green-600">✓ Home address saved!</span>';
+                showMessage('Home address saved!', 'success');
+                setTimeout(() => { document.getElementById('homeAddressStatus').innerHTML = ''; }, 3000);
+            }
+        }
+        
+        function showMessage(message, type) {
+            const msgDiv = document.createElement('div');
+            msgDiv.textContent = message;
+            msgDiv.style.cssText = `position:fixed;top:20px;right:20px;padding:12px 20px;border-radius:8px;z-index:10000;background:${type === 'success' ? '#d4edda' : '#f8d7da'};color:${type === 'success' ? '#155724' : '#721c24'};border:1px solid ${type === 'success' ? '#c3e6cb' : '#f5c6cb'};animation:slideIn 0.3s ease;`;
+            document.body.appendChild(msgDiv);
+            setTimeout(() => msgDiv.remove(), 3000);
+        }
+        
+        function logout() {
+            localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+            window.location.href = 'login.html';
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing profile');
+            loadProfile();
+        });
+        
+        // Make functions global
+        window.loadProfile = loadProfile;
+        window.showAddGameModal = showAddGameModal;
+        window.closeAddGameModal = closeAddGameModal;
+        window.addGame = addGame;
+        window.removeGame = removeGame;
+        window.updateGameSkill = updateGameSkill;
+        window.toggleTimeSlot = toggleTimeSlot;
+        window.saveProfile = saveProfile;
+        window.saveHomeAddress = saveHomeAddress;
+        window.logout = logout;
+    </script>
+</body>
+</html>
